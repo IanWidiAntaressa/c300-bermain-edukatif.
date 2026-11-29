@@ -60,6 +60,9 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked)
 .sfoot{margin-top:24px;padding:16px 4px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:8px}
 
+.logout-link{display:flex;align-items:center;justify-content:center;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)!important;font-weight:600;text-decoration:none!important}
+.logout-link:hover{border-color:var(--acc);color:var(--acc)!important}
+
 /* judul halaman */
 .page-title{font-family:Lora,Georgia,serif!important;font-weight:500;font-size:clamp(26px,4vw,34px);line-height:1.2;color:var(--ink);margin:0}
 .page-sub{color:var(--mute);margin:4px 0 24px;font-size:15px}

@@ -1,17 +1,16 @@
 import csv, io, time
-from .db import conn
+from . import store
 from .counter import accuracy
 CONDITIONS = ["Anak berada di dalam ROI", "Anak berada di luar ROI", "Anak masuk ke ROI", "Anak keluar dari ROI",
               "Beberapa anak bergerak bersamaan", "Anak berdekatan / tertutup sebagian", "Anak tidak terlihat kamera", "Lainnya"]
 TARGET = 80.0
 def add(cond, profile, actual, system, note=""):
-    with conn() as c:
-        c.execute("INSERT INTO eval(ts,cond,profile,truth,system,diff,acc,note) VALUES(?,?,?,?,?,?,?,?)",
-                  (int(time.time()), cond, profile, actual, system, system - actual, accuracy(system, actual), note))
+    store.eval_add({"ts": int(time.time()), "cond": cond, "profile": profile, "truth": int(actual), "system": int(system),
+                    "diff": int(system - actual), "acc": float(accuracy(system, actual)), "note": note})
 def rows():
-    with conn() as c: return [dict(r) for r in c.execute("SELECT * FROM eval ORDER BY id")]
+    return store.eval_rows()
 def delete(i):
-    with conn() as c: c.execute("DELETE FROM eval WHERE id=?", (i,))
+    store.eval_delete(i)
 def summary():
     r = rows(); n = len(r)
     if not n: return {"n": 0, "accuracy": None, "passed": None, "by_cond": {}}

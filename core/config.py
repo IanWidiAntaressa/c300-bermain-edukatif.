@@ -1,6 +1,6 @@
 import json, os, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DATA = pathlib.Path(os.environ.get("C300_DATA", ROOT / "data"))
+DATA = pathlib.Path(os.environ.get("DATA_DIR") or os.environ.get("C300_DATA") or ROOT / "data")
 VIDEOS, MODELS, PROFILE_IMG = ROOT / "videos", ROOT / "models", DATA / "profiles"
 for _d in (DATA, VIDEOS, MODELS, PROFILE_IMG): _d.mkdir(parents=True, exist_ok=True)
 CFG = DATA / "config.json"

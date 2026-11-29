@@ -1,8 +1,7 @@
 import base64, streamlit as st
-from core.processor import Processor
+from core.processor import instance
 from . import theme
-@st.cache_resource
-def get_processor(): return Processor()
+def get_processor(): return instance()
 STATUS = {"stopped": ("Berhenti", "off"), "starting": ("Memulai…", ""), "running": ("Berjalan", "ok"), "paused": ("Dijeda", "warn"),
           "mismatch": ("ROI perlu ditinjau", "err"), "error": ("Error", "err"), "finished": ("Video selesai", "off")}
 def video_html(jpg):
